@@ -21,22 +21,24 @@ public class ClientsController(AppDbContext db) : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ClientDetailDto>> GetClient(int id, CancellationToken ct)
     {
-        var client = await db.Clients
-            .AsNoTracking()
-            .Where(c => c.Id == id)
-            .Select(c => new ClientDetailDto(
-                c.Id,
-                c.Name,
-                c.Notes
-                    .OrderByDescending(n => n.CreatedAt)
-                    .Select(n => new NoteDto(n.Id, n.Body, n.CreatedAt))
-                    .ToList()))
-            .FirstOrDefaultAsync(ct);
-
-        if (client is null)
-            return NotFound();
-
-        return Ok(client);
+    var client = await db.Clients
+        .AsNoTracking()
+        .Where(c => c.Id == id)
+        .Select(c => new
+        {
+            c.Id,
+            c.Name,
+            Notes = c.Notes
+                .Select(n => new NoteDto(n.Id, n.Body, n.CreatedAt))
+                .ToList()
+        })
+        .FirstOrDefaultAsync(ct);
+    if (client is null)
+        return NotFound();
+    var notes = client.Notes
+        .OrderByDescending(n => n.CreatedAt)
+        .ToList();
+    return Ok(new ClientDetailDto(client.Id, client.Name, notes));
     }
 
     [HttpPost("{clientId:int}/notes")]
