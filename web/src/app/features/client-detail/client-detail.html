@@ -1,4 +1,16 @@
 <h1>Client detail</h1>
 <p>Notes will show here. Route id comes from the URL.</p>
 <p>Client id: {{ id }}</p>
+
+@if (client$ | async; as client) {
+  <h2>{{ client.name }}</h2>
+  <p>{{ client.noteCount }} notes</p>
+  <ul>
+    @for (note of client.notes; track note.id) {
+      <li>{{ note.body }}</li>
+    }
+  </ul>
+} @else {
+  <p>Loading…</p>
+}
 <a routerLink="/clients">Back to clients</a>

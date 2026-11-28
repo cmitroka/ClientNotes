@@ -1,3 +1,14 @@
 <h1>Clients</h1>
-<p>List will load from the API in the next step.</p>
-<a routerLink="/clients/1">Demo: open client 1</a>
+
+@if (clients$ | async; as clients) {
+  <ul>
+    @for (c of clients; track c.id) {
+      <li>
+        <a [routerLink]="['/clients', c.id]">{{ c.name }}</a>
+        ({{ c.noteCount }} notes)
+      </li>
+    }
+  </ul>
+} @else {
+  <p>Loading…</p>
+}
