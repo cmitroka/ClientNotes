@@ -1,0 +1,1 @@
+public record CreateNoteDto(string Body);
