@@ -1,1 +1,6 @@
-public record CreateNoteDto(string Body);
+using System.ComponentModel.DataAnnotations;
+
+public record CreateNoteDto(
+    [Required]
+    [MaxLength(4000)]
+    string Body);
