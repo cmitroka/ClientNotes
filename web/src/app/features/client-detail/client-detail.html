@@ -4,7 +4,7 @@
 
 @if (client$ | async; as client) {
   <h2>{{ client.name }}</h2>
-  <p>{{ client.noteCount }} notes</p>
+  <p>{{ client.notes.length }} notes</p>
   <ul>
     @for (note of client.notes; track note.id) {
       <li>{{ note.body }}</li>
