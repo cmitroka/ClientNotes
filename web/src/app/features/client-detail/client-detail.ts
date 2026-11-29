@@ -79,5 +79,5 @@ export class ClientDetail {
           // do not log dto.body
         },
       });
-  }
+  }  
 }
