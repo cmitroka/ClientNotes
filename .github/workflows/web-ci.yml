@@ -11,7 +11,7 @@ on:
       - '.github/workflows/web-ci.yml'
 
 jobs:
-  build:
+  build-test:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -24,4 +24,6 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      # - run: npm run lint   # uncomment after ng add eslint
+      - run: npm run test:ci
       - run: npm run build
