@@ -1,9 +1,14 @@
 name: API CI
 on:
   pull_request:
+    paths:
+      - 'api/**'
+      - '.github/workflows/api-ci.yml'
   push:
     branches: [main]
-
+    paths:
+      - 'api/**'
+      - '.github/workflows/api-ci.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
