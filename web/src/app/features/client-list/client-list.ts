@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
 import { ClientService } from '../../core/services/client';
 import { RouterLink } from '@angular/router';
 import { AsyncPipe } from '@angular/common'; 
@@ -10,6 +10,7 @@ import { EMPTY } from 'rxjs';
   imports: [RouterLink, AsyncPipe],
   templateUrl: './client-list.html',
   styleUrl: './client-list.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClientList {
 
