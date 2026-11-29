@@ -16,11 +16,15 @@ export class ClientService {
   }
 
   getClient(id: number): Observable<ClientDetailDto> {
-    return this.http.get<ClientDetailDto>(`${environment.apiBaseUrl}/clients/${id}`);
+    return this.http
+      .get<ClientDetailDto>(`${this.baseUrl}/clients/${id}`)
+      .pipe(catchError((err) => this.handleError(err)));
   }
   
   createNote(clientId: number, note: CreateNoteDto): Observable<NoteDto> {
-    return this.http.post<NoteDto>(`${environment.apiBaseUrl}/clients/${clientId}/notes`, note);
+    return this.http
+      .post<NoteDto>(`${this.baseUrl}/clients/${clientId}/notes`, note)
+      .pipe(catchError((err) => this.handleError(err)));
   }
 
   private handleError(err: HttpErrorResponse): Observable<never> {

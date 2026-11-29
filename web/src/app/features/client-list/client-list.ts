@@ -1,7 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ClientService } from '../../core/services/client';
 import { RouterLink } from '@angular/router';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common'; 
+import { tap, catchError } from 'rxjs';
+import { EMPTY } from 'rxjs';
 
 @Component({
   selector: 'app-client-list',
@@ -12,5 +14,18 @@ import { AsyncPipe } from '@angular/common';
 export class ClientList {
 
   private readonly clientService = inject(ClientService);
-  clients$ = this.clientService.getClients();
+  readonly loading = signal(true);
+  readonly error = signal<string | null>(null);
+  
+  readonly clients$ = this.clientService.getClients().pipe(
+    tap(() => {
+      this.loading.set(false);
+      this.error.set(null);
+    }),
+    catchError((err: Error) => {
+      this.loading.set(false);
+      this.error.set(err.message);
+      return EMPTY;
+    }),
+  );
 }
