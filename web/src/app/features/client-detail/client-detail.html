@@ -10,6 +10,30 @@
       <li>{{ note.body }}</li>
     }
   </ul>
+  <form [formGroup]="noteForm" (ngSubmit)="saveNote()">
+    <label>
+      New note
+      <textarea formControlName="body" rows="4"></textarea>
+    </label>
+  
+    @if (noteForm.controls.body.touched && noteForm.controls.body.invalid) {
+      <p class="error">
+        @if (noteForm.controls.body.errors?.['required']) {
+          Body is required.
+        } @else if (noteForm.controls.body.errors?.['maxlength']) {
+          Max 4000 characters.
+        }
+      </p>
+    }
+  
+    @if (saveError(); as message) {
+      <p class="error">{{ message }}</p>
+    }
+  
+    <button type="submit" [disabled]="saving() || noteForm.invalid">
+      {{ saving() ? 'Saving…' : 'Add note' }}
+    </button>
+  </form>
 }
 
 <a routerLink="/clients">Back to clients</a>
