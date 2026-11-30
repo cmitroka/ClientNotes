@@ -1,12 +1,12 @@
 <h1>Clients</h1>
 
-@if (error(); as message) {
+@if (list.error(); as message) {
   <p class="error">{{ message }}</p>
-} @else if (loading()) {
+} @else if (list.loading()) {
   <p>Loading…</p>
 }
 
-@if (clients$ | async; as clients) {
+@if (list.clients$ | async; as clients) {
   <ul>
     @for (c of clients; track c.id) {
       <li>
