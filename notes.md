@@ -8,3 +8,7 @@ Get-Alias ppr, gbclean, nb
 Get-Content Function:\Push-Pr
 # Open/edit the profile
 notepad $PROFILE
+
+cd C:\Users\chris\ClientNotes\api
+dotnet run --launch-profile http
+
