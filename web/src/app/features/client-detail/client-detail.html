@@ -10,7 +10,7 @@
       <li>{{ note.body }}</li>
     }
   </ul>
-  <form [formGroup]="noteForm" >
+  <form [formGroup]="noteForm" (ngSubmit)="saveNote()">
     <label>
       New note
       <textarea formControlName="body" rows="4"></textarea>

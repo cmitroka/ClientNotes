@@ -1,5 +1,10 @@
 <header>
   <a routerLink="/clients">Client Notes</a>
+  @if (auth.isLoggedIn()) {
+    <button type="button" (click)="auth.logout()">Log out</button>
+  } @else {
+    <a routerLink="/login">Log in</a>
+  }
 </header>
 <main>
   <router-outlet />
