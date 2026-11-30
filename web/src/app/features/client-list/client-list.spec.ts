@@ -1,25 +1,30 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
-import { ClientService } from '../../core/services/client';
-import { ClientList } from './client-list';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import { ClientList } from './client-list';
+import { ClientListService } from './client-list.service';
 
 describe('ClientList', () => {
   let fixture: ComponentFixture<ClientList>;
 
   beforeEach(async () => {
+    const listStub = {
+      loading: signal(false),
+      error: signal<string | null>(null),
+      clients$: of([{ id: 1, name: 'Demo', noteCount: 1 }]),
+    };
+
     await TestBed.configureTestingModule({
       imports: [ClientList],
-      providers: [
-        provideRouter([]),
-        {
-          provide: ClientService,
-          useValue: {
-            getClients: () => of([{ id: 1, name: 'Demo', noteCount: 1 }]),
-          },
+      providers: [provideRouter([])],
+    })
+      .overrideComponent(ClientList, {
+        set: {
+          providers: [{ provide: ClientListService, useValue: listStub }],
         },
-      ],
-    }).compileComponents();
+      })
+      .compileComponents();
 
     fixture = TestBed.createComponent(ClientList);
     fixture.detectChanges();
