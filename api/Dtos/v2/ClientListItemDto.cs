@@ -1,0 +1,1 @@
+public record ClientListItemDto(int Id, string Name, int TotalNotes);
